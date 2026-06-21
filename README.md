@@ -1,141 +1,119 @@
 # Calorie Tracker & Macro Dashboard
 
-A real-time health-tracking prototype designed as a daily food journal with dynamic nutritional calculations and visual budget management.
+A real-time nutrition tracking application that helps users monitor daily calorie intake, macronutrient consumption, and fitness goals through an interactive dashboard.
 
 ## Features
 
-### Core Functionality
-- **Food Logging Panel**: Input food name, portion weight (grams), or upload food images (simulated)
-- **Daily Calorie Budget Tracking**: Large progress bar showing daily calorie consumption with real-time updates
-- **Macronutrient Breakdown**: Three progress meters for Protein, Carbs, and Fats
-- **Dynamic Color Warnings**: Green/Blue when within budget, Crimson Red when exceeding limit
-- **Budget Exceeded Alert**: Modal notification when daily limit is exceeded
-- **Meal History**: Grid display of all logged meals with delete functionality
-- **Fitness Goal Toggle**: Weight Loss, Maintenance, or Muscle Gain with automatic budget recalculation
+* Log food items with custom portion sizes (grams)
+* Real-time calorie and macronutrient calculations
+* Daily calorie budget tracking with progress visualization
+* Protein, Carbohydrate, and Fat progress indicators
+* Dynamic warning system when calorie targets are exceeded
+* Fitness goal selection:
 
-### Advanced Features
-- **Nutrient Scaling Algorithm**: Calculates exact macros based on portion weight relative to baseline
-- **Mock Image Upload**: Simulated AI food photo scanner with predefined meal values
-- **Real-time Updates**: Instant recalculation of all values when meals are added or removed
-- **Dynamic Goal Adjustment**: Changing fitness goals instantly updates calorie targets without affecting logged meals
-- **Persistent State**: All meals and preferences maintained during session
+  * Weight Loss
+  * Maintenance
+  * Muscle Gain
+* Mock image upload for AI-assisted food logging simulation
+* Meal history with instant add/remove functionality
+* Automatic recalculation of targets and progress metrics
+
+## Tech Stack
+
+* Frontend: HTML, CSS, JavaScript
+* Backend: Node.js, Express.js
+* State Management: In-memory application state
+* Data Source: Mock nutritional database
 
 ## Installation
 
 ```bash
-# Clone the repository
-cd calorie-tracker-macro-dashboard
-
-# Install dependencies
+git clone https://github.com/Kunal-Singh18/calorie_tracker.git
+cd calorie_tracker
 npm install
 ```
 
-## Running the Application
+## Run
 
 ```bash
-# Start the development server
 npm start
-
-# The application will be available at http://localhost:3000
 ```
 
-## Usage
+Application will be available at:
 
-1. **Select Fitness Goal**: Choose from Weight Loss, Maintenance, or Muscle Gain at the top
-2. **Log a Meal**: 
-   - Enter food name in the text input
-   - Enter portion weight in grams
-   - Click "Log Meal" to add to tracker
-3. **Simulate Image Upload**: Click the "Image Upload" button to auto-fill sample meal data
-4. **View Progress**: Monitor the main progress bar and macro breakdown bars
-5. **Delete Meals**: Click the trash icon next to any meal to remove it
-6. **Budget Alert**: If you exceed your daily limit, a warning modal appears and the progress bar turns red
+```text
+http://localhost:3000
+```
 
 ## API Endpoints
 
 ### Meals
-- `POST /api/meals` - Add a new meal
-  - Body: `{ foodName, portionGrams }`
-- `GET /api/meals` - Get all logged meals
-- `DELETE /api/meals/:id` - Delete a specific meal
+
+| Method | Endpoint       | Description        |
+| ------ | -------------- | ------------------ |
+| POST   | /api/meals     | Add a meal         |
+| GET    | /api/meals     | Retrieve all meals |
+| DELETE | /api/meals/:id | Delete a meal      |
 
 ### Fitness Goal
-- `PUT /api/goal` - Update fitness goal
-  - Body: `{ goal: 'weightLoss' | 'maintenance' | 'muscleGain' }`
-- `GET /api/goal` - Get current fitness goal
+
+| Method | Endpoint  | Description         |
+| ------ | --------- | ------------------- |
+| GET    | /api/goal | Get current goal    |
+| PUT    | /api/goal | Update fitness goal |
 
 ### Summary
-- `GET /api/summary` - Get daily totals and budget status
-  - Response: `{ totalCalories, totalProtein, totalCarbs, totalFats, remainingCalories, isOverBudget }`
 
-## Calorie Budgets by Goal
+| Method | Endpoint     | Description                      |
+| ------ | ------------ | -------------------------------- |
+| GET    | /api/summary | Retrieve daily nutrition summary |
 
-| Goal | Base Calories | Protein Goal | Carbs Goal | Fats Goal |
-|------|---------------|--------------|------------|-----------|
-| Weight Loss | 1800 | 150g | 180g | 50g |
-| Maintenance | 2200 | 165g | 220g | 61g |
-| Muscle Gain | 2800 | 210g | 280g | 78g |
+## Fitness Goals
 
-## Technical Details
+| Goal        | Calories  | Protein | Carbs | Fat  |
+| ----------- | --------- | ------- | ----- | ---- |
+| Weight Loss | 1800 kcal | 150 g   | 180 g | 50 g |
+| Maintenance | 2200 kcal | 165 g   | 220 g | 61 g |
+| Muscle Gain | 2800 kcal | 210 g   | 280 g | 78 g |
 
-### Nutrient Scaling
-Each food item's macros are scaled based on the portion weight:
-```javascript
-scaledMacro = (baseMacro / basePortionSize) * userPortionSize
+## Nutritional Calculation
+
+Nutritional values are scaled proportionally based on user-entered serving size.
+
+```text
+Scaled Value =
+(Base Value / Base Serving Size) × User Serving Size
 ```
 
-### Budget Calculation
-- Daily budget is determined by the selected fitness goal
-- Running total is calculated from all logged meals
-- Remaining budget = Daily Budget - Total Consumed
-- Budget Exceeded flag triggers when remaining budget < 0
+## Project Structure
 
-### State Management
-- Frontend maintains local state for meals and current goal
-- Backend API provides single source of truth for calculations
-- All changes propagate in real-time across UI components
-
-## Browser Support
-
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
-
-## File Structure
-
-```
-calorie-tracker-macro-dashboard/
+```text
+calorie_tracker/
+│
 ├── public/
-│   ├── index.html          # Main HTML template
-│   ├── styles.css          # Application styling
-│   └── app.js              # Frontend JavaScript logic
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+│
 ├── src/
-│   ├── server.js           # Express server setup
-│   ├── nutritionDb.js      # Nutritional database
-│   └── calorieTracker.js   # Budget tracking logic
-├── data/
-│   └── (runtime data files)
-├── package.json            # Dependencies
-└── README.md               # This file
+│   ├── server.js
+│   ├── calorieTracker.js
+│   └── nutritionDb.js
+│
+├── package.json
+└── README.md
 ```
 
-## Future Enhancements
+## Future Improvements
 
-- User authentication and profile system
-- Actual AI image recognition for food photos
-- Database integration for persistent storage
-- Mobile responsive design improvements
-- Barcode scanning for quick meal logging
-- Recipe builder and meal planning
-- Weekly/monthly statistics and charts
-- Export meal history as PDF
-- Integration with fitness wearables
+* Database persistence
+* User authentication
+* AI-based food recognition
+* Barcode scanning
+* Meal planning and recipe management
+* Historical analytics and reports
+* Mobile-responsive enhancements
 
 ## License
 
-MIT
-
-## Support
-
-For issues or feature requests, please create an issue in the project repository.
+MIT License
