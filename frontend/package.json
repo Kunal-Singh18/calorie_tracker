@@ -1,0 +1,24 @@
+{
+  "name": "calorie-tracker-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for Calorie Tracker & Macro Dashboard",
+  "main": "frontend-server.js",
+  "scripts": {
+    "start": "node frontend-server.js",
+    "dev": "node frontend-server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "calorie-tracker",
+    "health",
+    "nutrition",
+    "frontend",
+    "ui"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {}
+}

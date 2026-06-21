@@ -35,15 +35,47 @@ npm install
 
 ## Run
 
+The application now consists of separate backend and frontend folders, each with their own servers and dependencies.
+
+**Installation:**
 ```bash
-npm start
+npm run install:all
 ```
 
-Application will be available at:
-
-```text
-http://localhost:3000
+**Start Backend Server (Port 3000):**
+```bash
+npm run start:backend
 ```
+
+**Start Frontend Server (Port 3001):**
+```bash
+npm run start:frontend
+```
+
+**Run Both Servers:**
+Open two terminal windows and run:
+- Terminal 1: `npm run start:backend`
+- Terminal 2: `npm run start:frontend`
+
+Frontend will be available at: `http://localhost:3001`
+Backend API will be available at: `http://localhost:3000/api`
+
+### Architecture
+
+- **`backend/`** - Express.js API server
+  - `src/server.js` - Main API server
+  - `src/calorieTracker.js` - Business logic
+  - `src/nutritionDb.js` - Food database
+  - `package.json` - Backend dependencies
+
+- **`frontend/`** - Static frontend server
+  - `public/index.html` - Main HTML
+  - `public/app.js` - Frontend JavaScript
+  - `public/styles.css` - Styling
+  - `frontend-server.js` - Static file server
+  - `package.json` - Frontend dependencies
+
+The frontend and backend communicate via REST API with CORS enabled.
 
 ## API Endpoints
 

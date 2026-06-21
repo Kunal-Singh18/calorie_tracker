@@ -2,10 +2,12 @@
   "name": "calorie-tracker-macro-dashboard",
   "version": "1.0.0",
   "description": "A health-tracking prototype for daily food journal with nutritional calculations and calorie budget management",
-  "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node src/server.js",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "start": "echo \"Use 'npm run start:backend' and 'npm run start:frontend' in separate terminals\"",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "dev": "echo \"Use 'npm run start:backend' and 'npm run start:frontend' in separate terminals\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -16,11 +18,5 @@
     "fitness"
   ],
   "author": "",
-  "license": "MIT",
-  "dependencies": {
-    "express": "^4.18.2",
-    "cors": "^2.8.5",
-    "uuid": "^9.0.0"
-  },
-  "devDependencies": {}
+  "license": "MIT"
 }

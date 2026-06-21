@@ -1,10 +1,10 @@
 /**
- * Calorie Tracker & Macro Dashboard - Express Server
- * Handles all API endpoints and serves the frontend
+ * Calorie Tracker & Macro Dashboard - Express Server (API Only)
+ * Handles all API endpoints - Frontend runs on separate port
  */
 
 const express = require('express');
-const path = require('path');
+const cors = require('cors');
 const { CalorieTracker } = require('./calorieTracker');
 const { getNutritionInfo, getAllFoods } = require('./nutritionDb');
 
@@ -13,19 +13,12 @@ const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(cors());
 
 // Initialize tracker
 const tracker = new CalorieTracker();
 
 // ============= API ROUTES =============
-
-/**
- * GET / - Serve the main HTML page
- */
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '../public/index.html'));
-});
 
 /**
  * POST /api/meals - Add a new meal
@@ -264,10 +257,11 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`
 ╔════════════════════════════════════════════════════════════╗
-║   Calorie Tracker & Macro Dashboard                        ║
-║   Server running at http://localhost:${PORT}                     ║
+║   Calorie Tracker - Backend API Server                     ║
+║   API Server running at http://localhost:${PORT}                ║
 ║                                                            ║
-║   Open your browser and navigate to http://localhost:${PORT}    ║
+║   Frontend runs on http://localhost:3001 (separate port)   ║
+║   CORS enabled for cross-origin requests                   ║
 ╚════════════════════════════════════════════════════════════╝
   `);
 });

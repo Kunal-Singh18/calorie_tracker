@@ -5,6 +5,9 @@
 
 class CalorieTrackerApp {
   constructor() {
+    // API configuration
+    this.API_BASE_URL = 'http://localhost:3000/api';
+
     this.meals = [];
     this.currentGoal = 'maintenance';
     this.budgetExceeded = false;
@@ -99,7 +102,7 @@ class CalorieTrackerApp {
    */
   async loadFoods() {
     try {
-      const response = await fetch('/api/foods');
+      const response = await fetch(`${this.API_BASE_URL}/foods`);
       this.foods = await response.json();
 
       // Populate dropdown
@@ -169,7 +172,7 @@ class CalorieTrackerApp {
       }
 
       try {
-        const response = await fetch('/api/meals', {
+        const response = await fetch(`${this.API_BASE_URL}/meals`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -209,7 +212,7 @@ class CalorieTrackerApp {
     } else {
       // Handle standard food selection
       try {
-        const response = await fetch('/api/meals', {
+        const response = await fetch(`${this.API_BASE_URL}/meals`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -243,7 +246,7 @@ class CalorieTrackerApp {
    */
   async mockImageUpload() {
     try {
-      const response = await fetch('/api/meals/mock-upload', {
+      const response = await fetch(`${this.API_BASE_URL}/meals/mock-upload`, {
         method: 'POST'
       });
 
@@ -267,7 +270,7 @@ class CalorieTrackerApp {
    */
   async changeGoal(goal) {
     try {
-      const response = await fetch('/api/goal', {
+      const response = await fetch(`${this.API_BASE_URL}/goal`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ goal })
@@ -297,7 +300,7 @@ class CalorieTrackerApp {
    */
   async deleteMeal(mealId) {
     try {
-      const response = await fetch(`/api/meals/${mealId}`, {
+      const response = await fetch(`${this.API_BASE_URL}/meals/${mealId}`, {
         method: 'DELETE'
       });
 
@@ -317,10 +320,10 @@ class CalorieTrackerApp {
    */
   async updateSummary() {
     try {
-      const summaryResponse = await fetch('/api/summary');
+      const summaryResponse = await fetch(`${this.API_BASE_URL}/summary`);
       const summary = await summaryResponse.json();
 
-      const mealsResponse = await fetch('/api/meals');
+      const mealsResponse = await fetch(`${this.API_BASE_URL}/meals`);
       this.meals = await mealsResponse.json();
 
       // Update displays

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calorie Tracker & Macro Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Fitness Goal Toggle -->
+    <header class="header">
+      <div class="header-content">
+        <h1>Calorie Tracker & Macro Dashboard</h1>
+        
+        <div class="fitness-goal-section">
+          <label for="fitnessGoal">Fitness Goal:</label>
+          <div class="goal-buttons">
+            <button class="goal-btn" data-goal="weightLoss">
+              <span class="goal-icon">⬇️</span>
+              <span class="goal-label">Weight Loss</span>
+            </button>
+            <button class="goal-btn active" data-goal="maintenance">
+              <span class="goal-icon">⚖️</span>
+              <span class="goal-label">Maintenance</span>
+            </button>
+            <button class="goal-btn" data-goal="muscleGain">
+              <span class="goal-icon">💪</span>
+              <span class="goal-label">Muscle Gain</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Progress Bar - Daily Calorie Budget -->
+    <section class="calorie-budget-section">
+      <div class="budget-header">
+        <h2>Daily Calorie Budget</h2>
+        <div class="budget-stats">
+          <span id="calorieDisplay">0</span>
+          <span class="separator">/</span>
+          <span id="calorieTarget">2200</span>
+          <span class="unit">kcal</span>
+        </div>
+      </div>
+      
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="calorieProgressBar">
+          <div class="progress-fill" id="calorieProgressFill"></div>
+        </div>
+      </div>
+      
+      <div class="budget-info">
+        <span id="remainingCalories">2200</span> calories remaining
+      </div>
+    </section>
+
+    <!-- Macronutrient Breakdowns -->
+    <section class="macros-section">
+      <h3>Macronutrient Breakdown</h3>
+      
+      <div class="macro-grid">
+        <!-- Protein -->
+        <div class="macro-card">
+          <div class="macro-header">
+            <h4>Protein</h4>
+            <span class="macro-values" id="proteinDisplay">0 / <span id="proteinTarget">165</span>g</span>
+          </div>
+          <div class="progress-bar-container small">
+            <div class="progress-bar" id="proteinProgressBar">
+              <div class="progress-fill macro-protein" id="proteinProgressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carbohydrates -->
+        <div class="macro-card">
+          <div class="macro-header">
+            <h4>Carbs</h4>
+            <span class="macro-values" id="carbsDisplay">0 / <span id="carbsTarget">220</span>g</span>
+          </div>
+          <div class="progress-bar-container small">
+            <div class="progress-bar" id="carbsProgressBar">
+              <div class="progress-fill macro-carbs" id="carbsProgressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fats -->
+        <div class="macro-card">
+          <div class="macro-header">
+            <h4>Fats</h4>
+            <span class="macro-values" id="fatsDisplay">0 / <span id="fatsTarget">61</span>g</span>
+          </div>
+          <div class="progress-bar-container small">
+            <div class="progress-bar" id="fatsProgressBar">
+              <div class="progress-fill macro-fats" id="fatsProgressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Food Logging Panel -->
+    <section class="logging-panel">
+      <h3>Log a Meal</h3>
+      
+      <div class="logging-form">
+        <!-- Food Selection -->
+        <div class="form-group">
+          <label for="foodSelect">Food Name:</label>
+          <select id="foodSelect">
+            <option value="">-- Select a food --</option>
+            <option value="other">🆕 Other / Custom</option>
+          </select>
+          <input type="text" id="customFoodName" placeholder="Enter custom food name" class="custom-input hidden">
+        </div>
+
+        <!-- Portion Size -->
+        <div class="form-group">
+          <label for="portionGrams">Portion Size (grams):</label>
+          <input type="number" id="portionGrams" placeholder="e.g., 150" min="1" max="9999">
+        </div>
+
+        <!-- Custom Macro Inputs (Hidden by default) -->
+        <div id="customMacroSection" class="custom-macro-section hidden">
+          <div class="custom-macro-grid">
+            <!-- Calories -->
+            <div class="form-group">
+              <label for="customCalories">Calories:</label>
+              <input type="number" id="customCalories" placeholder="e.g., 165" min="0" max="9999">
+            </div>
+
+            <!-- Protein -->
+            <div class="form-group">
+              <label for="customProtein">Protein (g):</label>
+              <input type="number" id="customProtein" placeholder="e.g., 31" min="0" max="999" step="0.1">
+            </div>
+
+            <!-- Carbs -->
+            <div class="form-group">
+              <label for="customCarbs">Carbs (g):</label>
+              <input type="number" id="customCarbs" placeholder="e.g., 0" min="0" max="999" step="0.1">
+            </div>
+
+            <!-- Fats -->
+            <div class="form-group">
+              <label for="customFats">Fats (g):</label>
+              <input type="number" id="customFats" placeholder="e.g., 3.6" min="0" max="999" step="0.1">
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button id="logMealBtn" class="btn btn-primary">
+            <span class="btn-icon">➕</span> Log Meal
+          </button>
+          <button id="imageUploadBtn" class="btn btn-secondary">
+            <span class="btn-icon">📸</span> Image Upload (Demo)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily History -->
+    <section class="history-section">
+      <h3>Today's Meals</h3>
+      
+      <div id="mealsContainer" class="meals-container">
+        <!-- Meals will be inserted here -->
+      </div>
+      
+      <div id="emptyState" class="empty-state">
+        <p>No meals logged yet. Start by adding a meal above!</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Budget Exceeded Modal -->
+  <div id="budgetModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚠️ Daily Budget Exceeded!</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>You have exceeded your daily calorie budget by <strong id="excessCalories">0</strong> calories.</p>
+        <p>Consider removing or reducing some meals to stay within your target.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="modalOkBtn" class="btn btn-primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay for modal -->
+  <div id="modalOverlay" class="modal-overlay hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
